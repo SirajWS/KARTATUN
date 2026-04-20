@@ -1,0 +1,202 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Core desert background inspired by SOU9 packaging colors. */
+.sou9-bg {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255, 145, 0, 0.2), transparent 30%),
+    radial-gradient(circle at 85% 85%, rgba(255, 174, 0, 0.14), transparent 32%),
+    linear-gradient(140deg, #0d0705 0%, #1a0e08 45%, #2e140a 100%);
+}
+
+/* Reusable oriental geometry made only with gradients. */
+.section-pattern {
+  position: relative;
+  overflow: hidden;
+}
+
+.section-pattern::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(45deg, rgba(255, 179, 52, 0.25) 12.5%, transparent 12.5%, transparent 87.5%, rgba(255, 179, 52, 0.25) 87.5%),
+    linear-gradient(-45deg, rgba(255, 179, 52, 0.25) 12.5%, transparent 12.5%, transparent 87.5%, rgba(255, 179, 52, 0.25) 87.5%);
+  background-size: 28px 28px;
+}
+
+/* This frame mimics SOU9 premium card placeholders. */
+.sou9-gold-card {
+  background:
+    linear-gradient(155deg, rgba(255, 237, 194, 0.12), rgba(255, 145, 0, 0.1)),
+    linear-gradient(180deg, rgba(48, 21, 9, 0.9), rgba(25, 10, 4, 0.92));
+  border: 1.5px solid rgba(255, 183, 54, 0.8);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 216, 121, 0.35),
+    0 8px 30px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 138, 0, 0.25);
+  backdrop-filter: blur(2px);
+}
+
+/* Animated gold shimmer for title and CTA highlights. */
+.gold-shimmer-text {
+  background-image: linear-gradient(100deg, #9f5e09 0%, #f7ce78 40%, #ffecc6 50%, #f7ce78 60%, #9f5e09 100%);
+  background-size: 220% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: titleShimmer 5s linear infinite;
+}
+
+@keyframes titleShimmer {
+  from {
+    background-position: -220% center;
+  }
+  to {
+    background-position: 220% center;
+  }
+}
+
+.sou9-button,
+.sou9-button-secondary {
+  border-radius: 999px;
+  padding: 0.65rem 1.2rem;
+  font-weight: 700;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.sou9-button {
+  color: #130803;
+  background: linear-gradient(120deg, #ff9800, #ffd178, #ff9800);
+  box-shadow: 0 12px 24px rgba(255, 152, 0, 0.32);
+}
+
+.sou9-button-secondary {
+  color: #f8c573;
+  border: 1px solid rgba(255, 194, 98, 0.6);
+  background-color: transparent;
+}
+
+.sou9-button:hover,
+.sou9-button-secondary:hover {
+  transform: translateY(-1px);
+}
+
+.sou9-button:disabled,
+.sou9-button-secondary:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  transform: none;
+}
+
+/* Stylized fennek ears as subtle decorative motif. */
+.fennek-decoration {
+  width: 44px;
+  height: 44px;
+  opacity: 0.32;
+}
+
+.fennek-decoration::before,
+.fennek-decoration::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 26px;
+  border: 2px solid rgba(255, 205, 124, 0.8);
+  border-radius: 56% 56% 44% 44%;
+}
+
+.fennek-decoration::before {
+  transform: rotate(-25deg);
+  left: 10px;
+}
+
+.fennek-decoration::after {
+  transform: rotate(25deg);
+  right: 10px;
+}
+
+.social-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.55rem;
+  height: 2.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  color: #fde68a;
+  background: rgba(0, 0, 0, 0.35);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.social-pill:hover {
+  transform: translateY(-2px);
+}
+
+.whatsapp-float {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  border-radius: 999px;
+  padding: 0.75rem 1.15rem;
+  background: linear-gradient(130deg, #1eb86f, #2ddb82);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 14px 24px rgba(30, 184, 111, 0.33);
+}
+
+/* Ornate gold frame inspired by SOU9 physical cards (layered gradients + inset shine). */
+.kartatun-showcase-frame {
+  padding: 10px;
+  border-radius: 26px;
+  background:
+    linear-gradient(145deg, rgba(255, 223, 140, 0.95), rgba(176, 119, 28, 0.85)),
+    linear-gradient(215deg, rgba(62, 39, 35, 0.95), rgba(26, 14, 10, 0.98));
+  box-shadow:
+    0 0 0 2px rgba(212, 175, 55, 0.55),
+    0 0 0 6px rgba(62, 39, 35, 0.65),
+    0 22px 48px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 245, 210, 0.55);
+}
+
+.kartatun-inner-pattern {
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 30% 12%, rgba(255, 214, 140, 0.18), transparent 42%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(62, 39, 35, 0.08) 0,
+      rgba(62, 39, 35, 0.08) 2px,
+      transparent 2px,
+      transparent 9px
+    ),
+    linear-gradient(160deg, #3e2723 0%, #2a1814 55%, #1b0f0c 100%);
+}
+
+/* Light sweep across primary CTAs (pairs with floating WhatsApp). */
+.shimmer-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 18%,
+    rgba(255, 248, 220, 0.55) 48%,
+    transparent 78%
+  );
+  transform: translateX(-130%);
+  animation: ctaSheen 4.5s ease-in-out infinite;
+}
+
+@keyframes ctaSheen {
+  0%,
+  72% {
+    transform: translateX(-130%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}

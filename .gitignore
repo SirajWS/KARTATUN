@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build
+dist/
+
+# Logs & cache
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Env & local
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Vite
+*.local
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Accidental compiled config duplicates (source is vite.config.ts)
+vite.config.js
+vite.config.d.ts
